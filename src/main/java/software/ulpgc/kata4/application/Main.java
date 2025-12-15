@@ -10,7 +10,9 @@ import java.util.stream.Stream;
 public class Main {
     public static void main(String[] args) {
         Stream<Movie> movies = new RemoteStore(Main::fromTsv).movies()
-                .limit(10_000);
+                .limit(10_000)
+                .filter(m->m.year()>1900)
+                .filter(m->m.year()<=2025);
         Histogram histogram = HistogramBuilder.with(movies)
                 .title("Movies per year")
                 .x("Year")
