@@ -8,7 +8,7 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        List<Movie> movies = new RemoteMovieLoader(Main::fromTsv).loadAll();
+        List<Movie> movies = new RemoteStore(Main::fromTsv).loadAll();
         Histogram histogram = new HistogramBuilder(movies).build(Movie::year);
         for (int bin: histogram)
             System.out.println("Year: " + bin + " | " + histogram.count(bin) + " movies.");
