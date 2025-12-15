@@ -7,7 +7,7 @@ import java.util.Map;
 public class Histogram implements Iterable<Integer> {
     private final Map<Integer, Integer> histogram;
 
-    public Histogram() {
+    public Histogram(Map<String, String> labels) {
         histogram = new HashMap<>();
     }
 

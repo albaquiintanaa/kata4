@@ -5,14 +5,19 @@ import software.ulpgc.kata4.tasks.HistogramBuilder;
 import software.ulpgc.kata4.viewmodel.Histogram;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 public class Main {
     public static void main(String[] args) {
-        List<Movie> movies = new RemoteStore(Main::fromTsv).loadAll();
-        Histogram histogram = new HistogramBuilder(movies).build(Movie::year);
-        for (int bin: histogram)
-            System.out.println("Year: " + bin + " | " + histogram.count(bin) + " movies.");
-    }
+        Stream<Movie> movies = new RemoteStore(Main::fromTsv).movies()
+                .limit(10_000);
+        Histogram histogram = HistogramBuilder.with(movies)
+                .title("Movies per year")
+                .x("Year")
+                .y("Frequency")
+                .legend("Movies")
+                .build(Movie::year);
+        }
 
     private static Movie fromTsv(String line) {
         return fromTsv(line.split("\t"));
