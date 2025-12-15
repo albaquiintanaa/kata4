@@ -1,6 +1,6 @@
 package software.ulpgc.kata4.application;
 
-import software.ulpgc.kata4.io.MovieLoader;
+import software.ulpgc.kata4.io.Store;
 import software.ulpgc.kata4.model.Movie;
 
 import java.io.*;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.zip.GZIPInputStream;
 
-public class RemoteMovieLoader implements MovieLoader {
+public class RemoteMovieLoader implements Store {
     private static final String url="https://datasets.imdbws.com/title.basics.tsv.gz";
     private final Function<String, Movie> deserialize;
 
