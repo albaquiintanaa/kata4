@@ -5,39 +5,41 @@ import java.util.Iterator;
 import java.util.Map;
 
 public class Histogram implements Iterable<Integer> {
-    private final Map<Integer, Integer> histogram;
+    private final Map<Integer, Integer> bins;
+    private final Map<String, String> labels;
 
     public Histogram(Map<String, String> labels) {
-        histogram = new HashMap<>();
+        this.labels = labels;
+        bins = new HashMap<>();
     }
 
     public void put(int bin) {
-        histogram.put(bin, count(bin) + 1);
+        bins.put(bin, count(bin) + 1);
 
     }
 
     public int count(int bin) {
-        return histogram.getOrDefault(bin, 0);
+        return bins.getOrDefault(bin, 0);
     }
 
     @Override
     public Iterator<Integer> iterator() {
-        return histogram.keySet().iterator();
+        return bins.keySet().iterator();
     }
 
     public String title() {
-        return null;
+        return labels.getOrDefault("title","");
     }
 
     public String x() {
-        return null;
+        return labels.getOrDefault("x","");
     }
 
     public String y() {
-        return null;
+        return labels.getOrDefault("y","");
     }
 
     public String legend() {
-        return null;
+        return labels.getOrDefault("legend","");
     }
 }
