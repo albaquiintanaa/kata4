@@ -24,4 +24,20 @@ public class Histogram implements Iterable<Integer> {
     public Iterator<Integer> iterator() {
         return histogram.keySet().iterator();
     }
+
+    public String title() {
+        return null;
+    }
+
+    public String x() {
+        return null;
+    }
+
+    public String y() {
+        return null;
+    }
+
+    public String legend() {
+        return null;
+    }
 }

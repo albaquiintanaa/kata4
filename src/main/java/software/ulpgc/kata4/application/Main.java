@@ -17,6 +17,9 @@ public class Main {
                 .y("Frequency")
                 .legend("Movies")
                 .build(Movie::year);
+        MainFrame.create()
+                .display(histogram)
+                .setVisible(true);
         }
 
     private static Movie fromTsv(String line) {
